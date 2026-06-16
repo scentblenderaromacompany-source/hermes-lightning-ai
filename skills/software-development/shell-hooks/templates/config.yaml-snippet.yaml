@@ -1,0 +1,81 @@
+# Hook Configuration Snippet
+# Copy this into ~/.hermes/config.yaml under the hooks: section
+
+hooks:
+  # Music Video Pipeline Hooks
+  pre_tool_call:
+    - command: "python3 ~/.hermes/agent-hooks/music-video/mv_pre_tool.py"
+      matcher: ".*"
+      timeout: 30
+    - command: "python3 ~/.hermes/agent-hooks/mem0_pre_tool.py"
+      matcher: ".*"
+      timeout: 30
+
+  post_tool_call:
+    - command: "python3 ~/.hermes/agent-hooks/mem0_post_tool.py"
+      matcher: ".*"
+      timeout: 60
+    - command: "python3 ~/.hermes/agent-hooks/music-video/mv_post_tool.py"
+      matcher: ".*"
+      timeout: 60
+    - command: "python3 ~/.hermes/agent-hooks/music-video/hf_lint.py"
+      matcher: ".*"
+      timeout: 30
+    - command: "python3 ~/.hermes/agent-hooks/music-video/hf_render.py"
+      matcher: ".*"
+      timeout: 60
+    - command: "python3 ~/.hermes/agent-hooks/music-video/modal_post_deploy.py"
+      matcher: ".*"
+      timeout: 60
+    - command: "python3 ~/.hermes/agent-hooks/music-video/modal_state.py"
+      matcher: ".*"
+      timeout: 30
+
+  transform_tool_result:
+    - command: "python3 ~/.hermes/agent-hooks/music-video/mv_transform_tool_result.py"
+      matcher: ".*"
+      timeout: 30
+
+  pre_llm_call:
+    - command: "python3 ~/.hermes/agent-hooks/music-video/mv_pre_llm_call.py"
+      timeout: 30
+
+  post_llm_call:
+    - command: "python3 ~/.hermes/agent-hooks/music-video/mv_post_llm_call.py"
+      timeout: 30
+
+  transform_llm_output:
+    - command: "python3 ~/.hermes/agent-hooks/music-video/mv_transform_llm_output.py"
+      timeout: 30
+
+  # Modal Deployment Hooks
+  pre_tool_call:
+    - command: "python3 ~/.hermes/agent-hooks/music-video/modal_pre_deploy.py"
+      matcher: ".*"
+      timeout: 30
+
+  post_tool_call:
+    - command: "python3 ~/.hermes/agent-hooks/music-video/modal_deploy.py"
+      matcher: ".*"
+      timeout: 600
+    - command: "python3 ~/.hermes/agent-hooks/music-video/modal_post_deploy.py"
+      matcher: ".*"
+      timeout: 60
+    - command: "python3 ~/.hermes/agent-hooks/music-video/modal_state.py"
+      matcher: ".*"
+      timeout: 30
+
+  # LLM Hooks
+  pre_llm_call:
+    - command: "python3 ~/.hermes/agent-hooks/music-video/mv_pre_llm_call.py"
+      timeout: 30
+
+  post_llm_call:
+    - command: "python3 ~/.hermes/agent-hooks/music-video/mv_post_llm_call.py"
+      timeout: 30
+
+  transform_llm_output:
+    - command: "python3 ~/.hermes/agent-hooks/music-video/mv_transform_llm_output.py"
+      timeout: 30
+
+hooks_auto_accept: true
